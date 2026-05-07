@@ -1,1 +1,0 @@
-# tnua-animation-guide
