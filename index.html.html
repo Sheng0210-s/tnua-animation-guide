@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國立臺北藝術大學 動畫學系 ｜ 新生課程修習指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #faf7f2;
+    --warm-mid: #e8e0d0;
+    --accent: #c94c1a;
+    --accent2: #2a6496;
+    --accent3: #5a8a4a;
+    --gold: #b8860b;
+    --muted: #7a6e60;
+    --tag-bg: #f0ebe0;
+    --card-border: #d8d0be;
+    --year1: #c94c1a;
+    --year2: #2a6496;
+    --year3: #5a8a4a;
+    --year4: #7b3fa0;
+    --required: #c94c1a;
+    --elective: #2a6496;
+    --core: #5a8a4a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '動畫';
+    position: absolute;
+    right: -20px; top: -40px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 260px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  header .badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  header p.sub {
+    margin-top: 14px;
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    max-width: 560px;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat .num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    color: white;
+    line-height: 1;
+  }
+  .stat .lbl {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.05em;
+  }
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.12);
+    align-self: stretch;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-wrap {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 14px 22px;
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .nav-tab:hover { color: white; }
+  .nav-tab.active { color: white; border-bottom-color: var(--accent); }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 48px 32px 80px; }
+
+  section { display: none; }
+  section.visible { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+    padding-left: 22px;
+  }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .ov-card {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    padding: 20px 20px 16px;
+    position: relative;
+  }
+  .ov-card .ov-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .ov-card .ov-label { font-size: 13px; color: var(--muted); }
+  .ov-card .ov-detail { font-size: 12px; margin-top: 8px; color: var(--ink); font-family: 'Space Mono', monospace; }
+
+  /* ── YEAR TIMELINE ── */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  @media(max-width:700px){ .timeline { grid-template-columns: 1fr 1fr; } }
+  .year-card {
+    border-top: 4px solid;
+    padding: 18px 16px;
+    background: white;
+    border-left: 1px solid var(--card-border);
+    border-right: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+    border-radius: 0 0 4px 4px;
+  }
+  .year-card:nth-child(1) { border-top-color: var(--year1); }
+  .year-card:nth-child(2) { border-top-color: var(--year2); }
+  .year-card:nth-child(3) { border-top-color: var(--year3); }
+  .year-card:nth-child(4) { border-top-color: var(--year4); }
+  .year-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .year-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .year-items { list-style: none; }
+  .year-items li {
+    font-size: 12.5px;
+    padding: 3px 0;
+    color: var(--muted);
+    border-bottom: 1px dashed var(--warm-mid);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .year-items li:last-child { border-bottom: none; }
+  .year-items li .cr {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  /* ── COURSE CARDS ── */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .filter-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    background: white;
+    font-size: 12.5px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.15s;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.on { background: var(--accent); border-color: var(--accent); color: white; }
+  .filter-btn.on-blue { background: var(--accent2); border-color: var(--accent2); color: white; }
+  .filter-btn.on-green { background: var(--accent3); border-color: var(--accent3); color: white; }
+
+  .courses-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .course-card {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .course-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .course-card[data-type="required"] { border-left: 4px solid var(--required); }
+  .course-card[data-type="elective"] { border-left: 4px solid var(--elective); }
+  .course-card[data-type="core"] { border-left: 4px solid var(--core); }
+
+  .card-header {
+    padding: 14px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card-header-left { flex: 1; }
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .course-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .course-name-en {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    flex-shrink: 0;
+  }
+  .tag-required { background: #ffeee8; color: var(--required); }
+  .tag-elective { background: #e8f0fa; color: var(--accent2); }
+  .tag-core { background: #eaf3e8; color: var(--accent3); }
+  .tag-year { background: var(--tag-bg); color: var(--muted); }
+  .tag-sem { background: var(--tag-bg); color: var(--muted); }
+
+  .card-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .card-meta span { display: flex; align-items: center; gap: 4px; }
+  .meta-icon { opacity: 0.6; }
+
+  .card-toggle {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: transform 0.25s;
+    margin-top: 2px;
+  }
+  .course-card.open .card-toggle { transform: rotate(180deg); }
+
+  .card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    border-top: 0px solid var(--warm-mid);
+  }
+  .course-card.open .card-body {
+    max-height: 600px;
+    border-top: 1px solid var(--warm-mid);
+  }
+  .card-body-inner {
+    padding: 18px 20px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media(max-width:600px){ .card-body-inner { grid-template-columns: 1fr; } }
+
+  .info-block { }
+  .info-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .info-label::before {
+    content: '';
+    display: inline-block;
+    width: 14px; height: 1px;
+    background: var(--warm-mid);
+  }
+  .info-text {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  /* ── CREDIT MAP ── */
+  .credit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .credit-card {
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    padding: 16px;
+    background: white;
+  }
+  .credit-type {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .credit-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .credit-name {
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 6px;
+    color: var(--ink);
+  }
+  .credit-bar {
+    height: 4px;
+    border-radius: 2px;
+    margin-top: 10px;
+    background: var(--warm-mid);
+    position: relative;
+  }
+  .credit-bar-fill {
+    position: absolute;
+    left: 0; top: 0; height: 100%;
+    border-radius: 2px;
+  }
+
+  /* ── TIPS ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .tip-card {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 20px 20px;
+  }
+  .tip-icon { font-size: 22px; margin-bottom: 10px; }
+  .tip-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tip-text { font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .tip-text strong { color: var(--ink); }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 28px;
+    font-size: 12px;
+    font-family: 'Space Mono', monospace;
+  }
+  footer a { color: rgba(255,255,255,0.6); }
+
+  .hidden-course { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">TNUA · 動畫學系 · 新生修課指南</div>
+  <h1>動畫學系<br><span>課程修習指南</span></h1>
+  <p class="sub">國立臺北藝術大學 Animation Department — 依據 110–113 學年度課程地圖與學分科目表整理，供新生快速掌握四年學習藍圖。</p>
+  <div class="header-stats">
+    <div class="stat">
+      <div class="num">128</div>
+      <div class="lbl">畢業最低學分</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="num">4</div>
+      <div class="lbl">修業年限</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="num">56+</div>
+      <div class="lbl">系訂必修學分</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="num">52+</div>
+      <div class="lbl">選修課程學分</div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <div class="nav-tab active" onclick="showSection('overview', this)">📌 學習總覽</div>
+  <div class="nav-tab" onclick="showSection('courses', this)">📚 課程總表</div>
+  <div class="nav-tab" onclick="showSection('credits', this)">🎓 學分結構</div>
+  <div class="nav-tab" onclick="showSection('tips', this)">💡 修課須知</div>
+</div>
+
+<main>
+
+<!-- ========== OVERVIEW ========== -->
+<section id="overview" class="visible">
+  <div class="section-title"><div class="dot"></div>四年學習藍圖</div>
+  <p class="section-desc">從基礎繪圖到獨立創作，動畫學系的課程循序漸進，以下是每個年級的核心重點。</p>
+
+  <div class="timeline">
+    <div class="year-card">
+      <div class="year-label">YEAR 01 · 一年級</div>
+      <div class="year-title">🖊️ 基礎建立</div>
+      <ul class="year-items">
+        <li>素描 I、II <span class="cr">2×2cr</span></li>
+        <li>基礎動態速寫 I、II <span class="cr">2×2cr</span></li>
+        <li>影像敘事 <span class="cr">2cr</span></li>
+        <li>基礎色彩學 <span class="cr">2cr</span></li>
+        <li>手繪動畫 <span class="cr">2cr</span></li>
+        <li>3D電腦動畫 I <span class="cr">4cr</span></li>
+        <li>動態影像 <span class="cr">2cr</span></li>
+        <li>動畫與設計 <span class="cr">2cr</span></li>
+        <li>電腦繪圖 <span class="cr">2cr</span></li>
+      </ul>
+    </div>
+    <div class="year-card">
+      <div class="year-label">YEAR 02 · 二年級</div>
+      <div class="year-title">🎬 技術深化</div>
+      <ul class="year-items">
+        <li>動畫原理 <span class="cr">2cr</span></li>
+        <li>3D電腦動畫 II <span class="cr">4cr</span></li>
+        <li>2D角色動畫 I、II <span class="cr">2×4cr</span></li>
+        <li>角色設計 <span class="cr">2cr</span></li>
+        <li>故事與分鏡 I、II <span class="cr">2×4cr</span></li>
+        <li>實驗動畫 <span class="cr">2cr</span></li>
+        <li>動畫歷史 I、II <span class="cr">2×4cr</span></li>
+        <li>平面攝影 <span class="cr">2cr</span></li>
+      </ul>
+    </div>
+    <div class="year-card">
+      <div class="year-label">YEAR 03 · 三年級</div>
+      <div class="year-title">🤝 團隊製作</div>
+      <ul class="year-items">
+        <li>聯合工坊 I、II <span class="cr">2×4cr</span></li>
+        <li>聯合製作 I、II <span class="cr">2×4cr</span></li>
+        <li>（大量選修課程）<span class="cr">—</span></li>
+        <li>院核心課程 <span class="cr">2cr</span></li>
+      </ul>
+    </div>
+    <div class="year-card">
+      <div class="year-label">YEAR 04 · 四年級</div>
+      <div class="year-title">🏆 畢業製作</div>
+      <ul class="year-items">
+        <li>畢業製作 I <span class="cr">1cr</span></li>
+        <li>畢業製作 II <span class="cr">1cr</span></li>
+        <li>獨立創作／研究 <span class="cr">選修</span></li>
+        <li>跨領域創作 <span class="cr">選修</span></li>
+        <li>產學專案 <span class="cr">選修</span></li>
+        <li>專案管理 <span class="cr">選修</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title"><div class="dot"></div>課程類型一覽</div>
+  <p class="section-desc">總計 128 學分，各類課程組成如下。</p>
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="ov-num" style="color:var(--accent)">28</div>
+      <div class="ov-label">通識必修課程</div>
+      <div class="ov-detail">核心 4＋藝術鑑賞 4＋分類 20</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num" style="color:var(--accent2)">6</div>
+      <div class="ov-label">電影與新媒體學院核心課程</div>
+      <div class="ov-detail">電影賞析＋科技藝術＋動畫美學各 2</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num" style="color:var(--accent3)">50~56</div>
+      <div class="ov-label">系訂共同必修</div>
+      <div class="ov-detail">基礎能力 24＋專業能力 18＋主軸課程 10+</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num" style="color:var(--gold)">52+</div>
+      <div class="ov-label">選修課程</div>
+      <div class="ov-detail">依個人興趣方向自由選擇</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num" style="color:var(--muted)">2</div>
+      <div class="ov-label">體育課程</div>
+      <div class="ov-detail">111 學年度起學分另計</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num" style="color:var(--muted)">90+</div>
+      <div class="ov-label">服務學習點數</div>
+      <div class="ov-detail">105 學年度起需滿 90 點</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COURSES ========== -->
+<section id="courses">
+  <div class="section-title"><div class="dot"></div>課程總表</div>
+  <p class="section-desc">點擊課程名稱可展開詳細資訊。資料以系上公告之學分科目表為準，授課教師依實際開課學期公告。</p>
+
+  <div class="filter-row">
+    <button class="filter-btn on" onclick="filterCourses('all', this)">全部</button>
+    <button class="filter-btn" onclick="filterCourses('required', this)">📕 必修</button>
+    <button class="filter-btn" onclick="filterCourses('core', this)">📗 院核心</button>
+    <button class="filter-btn" onclick="filterCourses('elective', this)">📘 選修</button>
+    <button class="filter-btn" onclick="filterCourses('y1', this)">一年級</button>
+    <button class="filter-btn" onclick="filterCourses('y2', this)">二年級</button>
+    <button class="filter-btn" onclick="filterCourses('y3', this)">三年級</button>
+    <button class="filter-btn" onclick="filterCourses('y4', this)">四年級</button>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--required)"></div>必修</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--core)"></div>院核心</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--elective)"></div>選修</div>
+  </div>
+
+  <div class="courses-list" id="coursesList">
+
+    <!-- ── 院核心課程 ── -->
+    <div class="course-card" data-type="core" data-year="y2 y3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">經典電影賞析 I・II</span>
+            <span class="tag tag-core">院核心</span>
+            <span class="tag tag-year">一~二年級</span>
+          </div>
+          <div class="course-name-en">Screening Film Classics I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 2 學分 · 共 4 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+            <span><span class="meta-icon">🏫</span> 由電影創作學系開課</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">透過觀賞與分析電影史上的經典作品，培養學生對電影語言、影像美學及敘事結構的認識。本課程為電影與新媒體學院跨系共同核心課程，強調跨領域的影像觀看與思辨能力。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">修課須知</div>
+            <div class="info-text">108 學年度（含）以前入學者曾修「電影美學」或「現代電影分析」（2 學分）者可抵免。需由電影創作學系排課，請注意選課時間。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="core" data-year="y1 y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">科技藝術講座</span>
+            <span class="tag tag-core">院核心</span>
+            <span class="tag tag-year">一~二年級</span>
+          </div>
+          <div class="course-name-en">Arts and Technology Lecture</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+            <span><span class="meta-icon">🏫</span> 由新媒體藝術學系開課</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">介紹科技與藝術交匯的前沿議題，涵蓋新媒體裝置藝術、互動藝術、數位藝術等面向，拓展學生對當代藝術生態的視野。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">修課須知</div>
+            <div class="info-text">109 學年度（含）以前入學尚未修習「新媒體藝術概論」及「當代藝術思潮」者可修習抵免。由新媒體藝術學系統一開課。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="core" data-year="y1 y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">新媒體藝術思潮</span>
+            <span class="tag tag-core">院核心</span>
+          </div>
+          <div class="course-name-en">Introduction to New Media Art</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">梳理當代新媒體藝術的思潮脈絡，從互動裝置、網路藝術到生成藝術，探討科技如何改變藝術創作的定義與邊界。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">修課須知</div>
+            <div class="info-text">與「科技藝術講座」擇一修習，兩門選其中一門即可滿足院核心要求。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="core" data-year="y1 y2 y3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">動畫美學</span>
+            <span class="tag tag-core">院核心</span>
+          </div>
+          <div class="course-name-en">Animation Aesthetics</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+            <span><span class="meta-icon">🏫</span> 動畫學系開課</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">從美學角度切入動畫藝術的發展，探討動畫的形式、語言與美感表達，分析不同文化脈絡下的動畫美學觀點，建立個人的創作美學思考。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">修課須知</div>
+            <div class="info-text">由動畫學系開課，必選其中一門滿足院核心課程要求（「動畫美學」或「動畫產業專題」擇一）。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="core" data-year="y1 y2 y3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">動畫產業專題</span>
+            <span class="tag tag-core">院核心</span>
+          </div>
+          <div class="course-name-en">Seminar on Animation Industry</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">深入認識動畫產業的現況、分工流程、商業模式與發展趨勢，邀請業界講師分享實務經驗，幫助學生提早了解職涯方向。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">修課須知</div>
+            <div class="info-text">與「動畫美學」擇一修習即可滿足院核心要求。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 基礎能力課程（必修） ── -->
+    <div class="course-card" data-type="required" data-year="y1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">素描 I・II</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">一年級</span>
+          </div>
+          <div class="course-name-en">Drawing I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 2 學分 · 共 4 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 4 小時（單雙號班分開）</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">從基礎觀察與描繪開始，訓練學生的手眼協調、空間感知與形體掌握能力。透過靜物、人體及空間場景的素描練習，建立紮實的繪圖基礎。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">修課須知</div>
+            <div class="info-text">本課程分單號、雙號班上課，請依照排課規定選擇對應班次。為全年必修，素 I 上學期、素 II 下學期。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">基礎動態速寫 I・II</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">一年級</span>
+          </div>
+          <div class="course-name-en">Fundamental Life Drawing I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 2 學分 · 共 4 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 4 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">以動態人體為主要對象，訓練快速捕捉人物姿態、肢體動勢與重心的能力。速寫是動畫師最基本的工具，課程強調手感流暢性與觀察敏銳度。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">修課須知</div>
+            <div class="info-text">分單雙號班，需準備速寫本、炭筆等材料。建議課後持續自主練習以提升速度與準確度。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">影像敘事</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">一年級上</span>
+          </div>
+          <div class="course-name-en">Visual Storytelling</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">介紹以視覺語言說故事的基本原理，包含構圖、視角、節奏、光線在敘事上的應用。學生將透過圖像序列創作，練習用畫面傳遞情感與資訊。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">視覺語法、畫面構成原則、故事板基礎概念、圖像敘事結構分析、小型敘事創作練習。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">基礎色彩學</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">一年級上</span>
+          </div>
+          <div class="course-name-en">Chromatology</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">系統性介紹色彩理論，包含色相、明度、彩度的關係，以及色彩在視覺傳達與情感表現上的運用。兼顧理論基礎與實際創作應用。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">色彩系統（孟塞爾、CMYK/RGB）、色彩對比與和諧、色彩心理學、動畫場景色彩設計原則。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">手繪動畫</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">一年級上</span>
+          </div>
+          <div class="course-name-en">Hand Drawn Animation</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">傳統手繪動畫是一切動畫的根本。本課程讓學生親身體驗逐格繪製動畫的過程，深入理解動畫的時間感、流暢性與節奏控制。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">翻頁動畫、逐格動畫製作、基本動作（彈跳球、走路、跑步）的手繪練習。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">電腦繪圖</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">一年級下</span>
+          </div>
+          <div class="course-name-en">Computer Graphics</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">學習使用數位繪圖軟體進行創作，掌握向量與點陣圖像的基本工具操作，建立數位創作的基礎工作流程。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">Photoshop / Illustrator 基本操作、數位插圖繪製、圖層管理、輸出設定。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">動態影像</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">一年級下</span>
+          </div>
+          <div class="course-name-en">Moving Image</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">探索動態影像作為藝術媒介的各種可能性，不限於敘事動畫，涵蓋實驗影像、混合媒材與非線性敘事。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">動態影像藝術史脈絡、短片創作實踐、影像與聲音的結合、影像裝置概念。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">動畫與設計</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">一年級下</span>
+          </div>
+          <div class="course-name-en">Animation and Design</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">結合動畫創作與平面設計思維，探討動畫在設計領域的應用，包含品牌動態識別、動態圖像（Motion Graphics）等方向。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">動態設計原則、字體動態、Logo Animation、短形象影片製作基礎。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y1 y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">3D電腦動畫 I・II</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">一~二年級</span>
+          </div>
+          <div class="course-name-en">3D Computer Animation I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 4 學分 · 共 8 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 4 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">3D動畫的核心基礎課程，從軟體介面、建模基礎、材質、燈光到動畫製作，系統性建立 3D 電腦動畫的完整製作流程。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">Maya/Blender 基礎操作、多邊形建模、UV 展開、材質貼圖、基礎骨架綁定、場景組裝與渲染輸出。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 二年級必修 ── -->
+    <div class="course-card" data-type="required" data-year="y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">動畫原理</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">二年級上</span>
+          </div>
+          <div class="course-name-en">Principles of Animation</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">學習迪士尼 12 大動畫原則，這是所有動畫師必備的理論基礎。課程透過理論說明與實作練習，讓學生深刻理解動畫的時間、空間與運動規律。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">Squash & Stretch、Anticipation、Timing、Spacing、Overlapping Action 等 12 原則的實際應用演練。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">動畫歷史 I・II</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">二年級</span>
+          </div>
+          <div class="course-name-en">History of Animated Film I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 4 學分 · 共 8 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 4 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">縱覽世界動畫發展史，從默片時代到當代 CG 動畫，深入分析各流派、重要導演與代表作品，建立學生對動畫藝術的歷史縱深感。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">美國黃金年代、歐洲實驗動畫、日本動畫史、臺灣動畫發展、當代獨立動畫創作趨勢。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">實驗動畫</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">二年級上</span>
+          </div>
+          <div class="course-name-en">Experimental Animation</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">突破傳統動畫框架，探索動畫的實驗性表達可能。鼓勵學生嘗試非常規媒材、形式與敘事方法，強調個人創作聲音的建立。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">直接膠片動畫、沙畫動畫、拼貼動畫、抽象動態影像，以及短片獨立創作。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">2D角色動畫 I・II</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">二年級</span>
+          </div>
+          <div class="course-name-en">2D Character Animation I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 4 學分 · 共 8 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 4 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">數位 2D 角色動畫的核心課程，從角色綁定到完整動作製作，學習如何賦予 2D 角色自然流暢的生命感，是動畫師最重要的技術訓練之一。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">ToonBoom Harmony / After Effects 角色綁定、走路循環、跑步、情緒表演、口型對嘴動畫。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">角色設計</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">二年級上</span>
+          </div>
+          <div class="course-name-en">Character Design</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">從零開始設計一個動畫角色，涵蓋造型設計原則、個性與外型的對應關係、角色一致性圖（model sheet）製作，以及角色在故事中的視覺定位。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">人物造型速寫、剪影設計、表情圖表、轉面圖、全套角色設計圖製作。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">故事與分鏡 I・II</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">二年級</span>
+          </div>
+          <div class="course-name-en">Storyboard I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 4 學分 · 共 8 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 4 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">動畫製作最核心的前期課程。學習如何將故事腳本轉化為視覺化的分鏡畫面，包含鏡頭語言、剪接邏輯、動作指示與情緒節奏的控制。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">故事結構分析、鏡頭語言設計、動態分鏡（animatic）製作、從故事大綱到完整分鏡稿的製作流程。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">平面攝影</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">二年級</span>
+          </div>
+          <div class="course-name-en">Photography</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">透過攝影訓練構圖與光線觀察的能力，攝影技術對動畫場景設計、燈光配置與視覺參考收集都有直接幫助。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">相機操作、曝光三角形（光圈/快門/ISO）、構圖法則、光線運用、後製基礎。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 三年級聯合課程 ── -->
+    <div class="course-card" data-type="required" data-year="y3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">聯合工坊 I・II</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">三年級</span>
+          </div>
+          <div class="course-name-en">Group Workshop I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 4 學分 · 共 8 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 8 小時（工作室模式）</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">模擬業界團隊協作的工作坊形式，學生分組完成特定主題的動畫作品，強調分工、溝通、時程管理與集體創作能力。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">確定主題、前期開發（劇本/分鏡/角色設計）、正式製作（動畫/背景/音效）、後製輸出，完整跑一次動畫製作流水線。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="required" data-year="y3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">聯合製作 I・II</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">三年級</span>
+          </div>
+          <div class="course-name-en">Group Production I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 4 學分 · 共 8 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 8 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">進階的團隊製作課程，規模與品質要求高於工坊，通常以公開展映作為目標，是進入畢業製作前最重要的實戰訓練。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">完整動畫短片製作流程、導演/製片/動畫師分工、影片品質控制、後製整合與成果發表。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 四年級畢業製作 ── -->
+    <div class="course-card" data-type="required" data-year="y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">畢業製作 I・II</span>
+            <span class="tag tag-required">必修</span>
+            <span class="tag tag-year">四年級</span>
+          </div>
+          <div class="course-name-en">Final Project I & II</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 各 1 學分 · 共 2 學分</span>
+            <span><span class="meta-icon">⏱</span> 每週 4 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block">
+            <div class="info-label">課程簡介</div>
+            <div class="info-text">四年學習的集大成之作。學生在老師指導下，完成具個人創作風格的動畫短片，並於畢業展映中對外發表，是進入動畫產業或申請研究所最重要的作品。</div>
+          </div>
+          <div class="info-block">
+            <div class="info-label">課程內容</div>
+            <div class="info-text">獨立提案、個人化故事開發、完整製作執行、師生定期評圖、成果展映與作品包裝。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 選修課程 ── -->
+    <div class="course-card" data-type="elective" data-year="y2 y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">進階動畫原理</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Advanced Principles of Animation</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span><span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">深化動畫原則的應用，從基礎 12 原則進入更細緻的表演、物理模擬與情感傳遞技巧，適合希望精進動畫品質的學生。</div></div>
+          <div class="info-block"><div class="info-label">建議對象</div><div class="info-text">已修習「動畫原理」並希望朝動畫師方向發展的同學。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y2 y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">場景構圖</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Animation Background Layout</div>
+          <div class="card-meta">
+            <span><span class="meta-icon">📚</span> 2 學分</span><span><span class="meta-icon">⏱</span> 每週 2 小時</span>
+          </div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">動畫場景設計與構圖，學習如何設計引導視線、強化故事氛圍的背景佈局，涵蓋透視法、景深與場景敘事技巧。</div></div>
+          <div class="info-block"><div class="info-label">建議對象</div><div class="info-text">有興趣朝背景繪師或場景設計師方向發展的同學。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y2 y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">動作表演</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Acting for Animation</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">學習表演的基本概念並應用於動畫角色，透過身體感知、觀察和拆解真實表演，提升動畫角色的情感深度和可信度。</div></div>
+          <div class="info-block"><div class="info-label">課程內容</div><div class="info-text">即興表演練習、角色動機分析、從真人表演轉化為動畫動作的方法論。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y2 y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">3D角色動畫</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">3D Character Animation</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">3D 角色綁定與動畫進階課程，學習如何在 3D 軟體中為角色製作自然、有說服力的動作表演。</div></div>
+          <div class="info-block"><div class="info-label">修課須知</div><div class="info-text">110 學年度（含）以前入學者修本課程可抵免必修「3D 角色動畫 I」。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y2 y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">3D角色建模</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">3D Character Modeling</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">深入學習 3D 人物角色的建模技術，從概念設計到可供動畫使用的高品質模型，涵蓋拓墣結構、人體解剖知識與建模優化。</div></div>
+          <div class="info-block"><div class="info-label">建議對象</div><div class="info-text">有興趣朝 3D 建模師或技術美術方向發展的同學。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y2 y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">基礎材質燈光</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Fundamentals of Texturing & Lighting</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">3D 製作中的材質貼圖與打光技術，學習如何讓 3D 場景和角色呈現真實感或符合風格的視覺效果。</div></div>
+          <div class="info-block"><div class="info-label">課程內容</div><div class="info-text">PBR 材質系統、UV 展開進階、HDR 燈光、三點打光法、渲染設定優化。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y2 y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">停格動畫</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Stop Motion Animation</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">以真實物件為主角的逐格動畫，學生親手製作模型、道具與場景，體驗完全不同於數位製作的動畫創作方式。</div></div>
+          <div class="info-block"><div class="info-label">課程內容</div><div class="info-text">偶的製作與關節設計、場景搭建、拍攝技巧、後製合成，完成短篇停格動畫。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">數位特效</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Digital Effect</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">學習在動畫中製作各種數位特效，包含粒子系統、流體模擬、爆炸火焰等動態效果，提升作品的視覺震撼力。</div></div>
+          <div class="info-block"><div class="info-label">課程內容</div><div class="info-text">粒子效果、布料模擬、流體動力學基礎應用於動畫場景。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">聲音設計與製作</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Sound Design and Production</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">聲音是動畫的重要一半。本課程學習音效設計、Foley 製作、配樂概念及聲音後製流程，讓作品在聽覺上同樣精彩。</div></div>
+          <div class="info-block"><div class="info-label">課程內容</div><div class="info-text">DAW 軟體操作、音效錄製與剪輯、動畫音效同步、簡易音樂製作。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">展演策劃與短片實踐</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Exhibition Curation & Short Film Practice</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">結合展覽策劃與短片製作的實踐課程，學生學習如何規劃影像展演活動，並在策展脈絡下完成創作短片。</div></div>
+          <div class="info-block"><div class="info-label">建議對象</div><div class="info-text">有興趣參與影展籌辦或朝藝術策展方向探索的同學。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">獨立創作</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Independent Production</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">在老師指導下進行個人動畫短片的獨立創作，適合已有明確創作方向並希望深耕個人風格的學生。</div></div>
+          <div class="info-block"><div class="info-label">修課須知</div><div class="info-text">需提交創作計畫書並經老師核可後方可修習。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">產學專案</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Animation Case Study</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">與業界公司合作的真實專案課程，讓學生在學期間就能累積產業實戰經驗，了解業界標準與工作方式。</div></div>
+          <div class="info-block"><div class="info-label">建議對象</div><div class="info-text">希望提早建立業界人脈與作品集的大三、大四同學。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y2 y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">動畫影片分析</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Analysis of Animated Film</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">深入拆解經典與當代動畫作品，從美學、敘事、技術等多維度進行分析，培養批判性思考與動畫評論書寫能力。</div></div>
+          <div class="info-block"><div class="info-label">建議對象</div><div class="info-text">喜歡思考動畫藝術、有意申請研究所或從事動畫評論、教育工作的同學。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card" data-type="elective" data-year="y2 y3 y4">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-header-left">
+          <div class="card-top">
+            <span class="course-name">跨領域創作</span>
+            <span class="tag tag-elective">選修</span>
+          </div>
+          <div class="course-name-en">Creation of Cross Fields</div>
+          <div class="card-meta"><span><span class="meta-icon">📚</span> 2 學分</span></div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="info-block"><div class="info-label">課程簡介</div><div class="info-text">打破動畫與其他藝術領域的邊界，探索動畫與舞蹈、裝置藝術、音樂、戲劇等的跨域合作可能，拓展創作的想像空間。</div></div>
+          <div class="info-block"><div class="info-label">建議對象</div><div class="info-text">對跨媒材、跨藝術形式創作感興趣的同學。</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end courses-list -->
+</section>
+
+<!-- ========== CREDITS ========== -->
+<section id="credits">
+  <div class="section-title"><div class="dot"></div>學分結構說明</div>
+  <p class="section-desc">畢業最低需修滿 128 學分，各類課程的組成如下說明。</p>
+
+  <div class="credit-grid">
+    <div class="credit-card">
+      <div class="credit-type">通識必修課程</div>
+      <div class="credit-num">28</div>
+      <div class="credit-name">General Education</div>
+      <div class="credit-bar"><div class="credit-bar-fill" style="width:21.9%;background:var(--gold)"></div></div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">體育課程</div>
+      <div class="credit-num">2~3</div>
+      <div class="credit-name">Physical Education</div>
+      <div class="credit-bar"><div class="credit-bar-fill" style="width:2%;background:var(--muted)"></div></div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">學院核心必修</div>
+      <div class="credit-num">6</div>
+      <div class="credit-name">College Core</div>
+      <div class="credit-bar"><div class="credit-bar-fill" style="width:4.7%;background:var(--accent3)"></div></div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">系訂共同必修</div>
+      <div class="credit-num">50–56</div>
+      <div class="credit-name">Dept. Required</div>
+      <div class="credit-bar"><div class="credit-bar-fill" style="width:43.75%;background:var(--accent)"></div></div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">選修課程（至少）</div>
+      <div class="credit-num">36–44</div>
+      <div class="credit-name">Electives</div>
+      <div class="credit-bar"><div class="credit-bar-fill" style="width:31%;background:var(--accent2)"></div></div>
+    </div>
+    <div class="credit-card" style="border:2px solid var(--accent)">
+      <div class="credit-type">畢業最低學分</div>
+      <div class="credit-num" style="color:var(--accent)">128</div>
+      <div class="credit-name">Total Required</div>
+      <div class="credit-bar"><div class="credit-bar-fill" style="width:100%;background:var(--accent)"></div></div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:32px"><div class="dot"></div>通識課程細項說明</div>
+  <p class="section-desc">通識 28 學分中各類別的要求如下：</p>
+  <div class="credit-grid">
+    <div class="credit-card">
+      <div class="credit-type">通識核心課程</div>
+      <div class="credit-num">4</div>
+      <div class="credit-name">Interdisciplinary Core</div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">跨領域藝術通識</div>
+      <div class="credit-num">4</div>
+      <div class="credit-name">Art Appreciation（需選 2 門）</div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">語文（至少各 1 門）</div>
+      <div class="credit-num">6</div>
+      <div class="credit-name">本國語文＋外國語文</div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">人文史哲</div>
+      <div class="credit-num">6</div>
+      <div class="credit-name">Humanities</div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">個人與社會</div>
+      <div class="credit-num">2</div>
+      <div class="credit-name">Individuals & Society</div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">科學與科技</div>
+      <div class="credit-num">2</div>
+      <div class="credit-name">Science & Technology</div>
+    </div>
+    <div class="credit-card">
+      <div class="credit-type">自由選修</div>
+      <div class="credit-num">4</div>
+      <div class="credit-name">Free Electives</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TIPS ========== -->
+<section id="tips">
+  <div class="section-title"><div class="dot"></div>新生必讀修課須知</div>
+  <p class="section-desc">入學前先搞懂這些，讓你的四年更順暢。</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🎯</div>
+      <div class="tip-title">英文能力畢業資格</div>
+      <div class="tip-text">依學校規定，畢業前需通過<strong>英文能力檢定</strong>（如全民英檢、托福等），或修習校定英語能力課程 4 學分。建議大一就積極準備，不要拖到大四。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🤝</div>
+      <div class="tip-title">服務學習點數</div>
+      <div class="tip-text">105 學年度（含）以後入學者需滿足<strong>服務學習 90 點</strong>，且須參與至少一場服務學習週會講座。及早規劃，每學期分散累積最輕鬆。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📐</div>
+      <div class="tip-title">素描分單雙號班</div>
+      <div class="tip-text">「素描 I/II」與「基礎動態速寫 I/II」依<strong>單號/雙號班</strong>分開上課，選課時需注意自己的班別，不可跨班選課。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎬</div>
+      <div class="tip-title">院核心課程選擇</div>
+      <div class="tip-text">電影與新媒體學院核心共需修 6 學分：<strong>電影賞析擇一</strong>（2cr）、<strong>科技藝術擇一</strong>（2cr）、<strong>動畫美學擇一</strong>（2cr）。每類只需修一門，多修不計入院核心學分。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🗓</div>
+      <div class="tip-title">聯合製作提前準備</div>
+      <div class="tip-text">三年級「聯合工坊」與「聯合製作」是高強度的團隊課程，<strong>建議大二就開始思考想做什麼類型的作品</strong>、累積技術，並認識未來可能的隊友。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🏆</div>
+      <div class="tip-title">畢業製作及早規劃</div>
+      <div class="tip-text">畢業製作是你最重要的作品。建議從<strong>大三就開始發展故事概念</strong>，完善技術細節，大四才不會手忙腳亂。先去看學長姐的畢製作品找靈感。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💡</div>
+      <div class="tip-title">選修課程策略</div>
+      <div class="tip-text">選修課程要有方向：想走<strong>3D技術</strong>就選材質燈光、角色建模；想走<strong>創作藝術</strong>就選實驗動畫、跨領域創作；想投入<strong>業界</strong>就選產學專案、專案管理。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌐</div>
+      <div class="tip-title">課程查詢管道</div>
+      <div class="tip-text">最新授課老師、開課時間及課程大綱請至<strong>北藝大課程查詢系統</strong>查詢（動畫學系代碼：CA163）。系上公告也要定期關注，課程可能依年度微調。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📋</div>
+      <div class="tip-title">數位合成抵免說明</div>
+      <div class="tip-text">109 學年度（含）以前入學者「數位合成」為必修；110 學年度後改為選修。如曾修「特效合成」，可申請<strong>抵免「數位合成」必修</strong>，請洽系辦確認資格。</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">✏️</div>
+      <div class="tip-title">中五學制注意</div>
+      <div class="tip-text">以高中同等學力入學（非離校兩年以上）的同學，依學校規定需<strong>額外修習 12 學分</strong>，畢業標準相應提高，請詳閱學則第 21 條。</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  國立臺北藝術大學 動畫學系 · 依 110–113 學年度學分科目表與課程地圖整理<br>
+  <span style="opacity:0.4">實際授課老師與開課資訊請依系上最新公告為準</span>
+</footer>
+
+<script>
+  function showSection(id, tab) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    tab.classList.add('active');
+  }
+
+  function toggleCard(header) {
+    const card = header.closest('.course-card');
+    card.classList.toggle('open');
+  }
+
+  function filterCourses(filter, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('on', 'on-blue', 'on-green');
+    });
+
+    if(filter === 'all' || filter === 'required') btn.classList.add('on');
+    else if(filter === 'elective') btn.classList.add('on-blue');
+    else if(filter === 'core') btn.classList.add('on-green');
+    else btn.classList.add('on');
+
+    document.querySelectorAll('.course-card').forEach(card => {
+      const type = card.dataset.type;
+      const year = card.dataset.year || '';
+      let show = false;
+
+      if(filter === 'all') show = true;
+      else if(filter === 'required') show = type === 'required';
+      else if(filter === 'core') show = type === 'core';
+      else if(filter === 'elective') show = type === 'elective';
+      else if(['y1','y2','y3','y4'].includes(filter)) show = year.includes(filter);
+
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
